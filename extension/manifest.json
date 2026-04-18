@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "AssetFlow Prototype",
+  "version": "0.1.0",
+  "description": "Prototype Chrome extension for AssetFlow",
+  "action": {
+    "default_title": "AssetFlow",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:3030/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ]
+}
